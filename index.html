@@ -1666,7 +1666,7 @@ function render(){
 }
 function initials(n){return String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';}
 function avatar(src,name,size,cls){size=size||36;const st_=`width:${size}px;height:${size}px;font-size:${Math.round(size*0.38)}px`;return src?`<img class="av ${cls||''}" src="${esc(src)}" alt="" style="${st_}">`:`<span class="av ${cls||''}" style="${st_}" aria-hidden="true">${esc(initials(name))}</span>`;}
-function photoOf(a){if(!a||!a.account)return null;const x=st.accounts.find(z=>z.id===a.account);return x&&x.photo||null;}
+function photoOf(a){if(!a)return null;const x=a.account&&st.accounts.find(z=>z.id===a.account);return (x&&x.photo)||a.photo||null;}
 function resizePhoto(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file);const im=new Image();im.onload=()=>{try{const S=256,c=document.createElement('canvas');c.width=S;c.height=S;const k=Math.min(im.naturalWidth,im.naturalHeight);const g=c.getContext('2d');g.drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,S,S);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.82));}catch(e){rej(e);}};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'));};im.src=url;});}
 function photoDlg(){
   if(!st.me||!st.profile)return;let cur=st.profile.photo||null;
@@ -2391,6 +2391,10 @@ async function linkAccount(a,uid){
     for(const d of ts.docs){await DB.doc(`tests/${uid}/${sub}/${d.id}`).set(clone(d.data()));}
     for(const d of ts.docs){await DB.doc(`tests/${src}/${sub}/${d.id}`).delete();}}
   if(st.primer&&(st.primer.exclude||[]).includes(src)){const {id,...r}=clone(st.primer);r.exclude=r.exclude.map(x=>x===src?uid:x);await DB.doc('library/_primer').set(r);}
+  if(src!==a.id){try{const op=await DB.doc('logs/'+src).get();const np=await DB.doc('logs/'+uid).get();
+    if(op.exists&&np.exists){const o=op.data()||{},n=np.data()||{};const add={};['sound','photo'].forEach(k=>{if(o[k]&&!n[k])add[k]=o[k];});
+      if(Object.keys(add).length)await DB.doc('logs/'+uid).set({...n,...add});}
+    if(op.exists)await DB.doc('logs/'+src).delete();}catch(e){}}
   a.account=uid;const {id,...rest}=a;await DB.doc('roster/'+a.id).set(clone(rest));
   if(ui.athlete===a.id)subAthlete(uid);
 }
@@ -2412,10 +2416,17 @@ function athDlg(aid){
   <label class="fld"><span>Altezza in cm</span><input id="d-h" inputmode="decimal" value="${esc(a.height)}" autocomplete="off"></label>
   <div class="fld"><span>Massa corporea</span><ul class="masslist" id="d-mass">${massRows()}</ul>
   <div class="massadd"><input id="d-md" type="date" value="${today()}" aria-label="Data misura"><input id="d-mk" inputmode="decimal" placeholder="kg" aria-label="Massa in kg"><button class="ghost" id="d-madd">Aggiungi</button></div></div>
+  <div class="fld"><span>Foto</span><div style="display:flex;align-items:center;gap:12px"><span id="d-apv">${avatar(a.photo||null,fullName(a)||'?',64)}</span>
+  <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer;min-height:40px;padding:0 14px">Scegli foto<input type="file" id="d-aph" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+  <button class="ghost" id="d-aphdel"${a.photo?'':' hidden'}>Rimuovi</button></div>
+  <p class="hint">La vedi tu nelle schede atleti. Se l'atleta ne mette una sua dal suo telefono, si vede la sua.</p></div>
   <label class="fld"><span>Account dell'atleta</span>${a.account?`<select id="d-acc"><option value="${esc(a.account)}" selected>${esc(accName(a.account))} (attuale)</option>${pending.map(p=>`<option value="${esc(p.id)}">${esc(p.name||'senza nome')} · nuovo account</option>`).join('')}</select>${pending.length?'<p class="hint">Se l\'atleta è rientrato con un altro account, sceglilo qui: schede, registri e test vengono spostati sul nuovo account.</p>':''}`:`<select id="d-acc"><option value="">Non collegato</option>${pending.map(p=>`<option value="${esc(p.id)}">${esc(p.name||'senza nome')}</option>`).join('')}</select>`}</label>
   ${!a.account&&!pending.length?'<p class="hint">Gli account compaiono qui dopo che l\'atleta accetta l\'invito e scrive il suo nome.</p>':''}
   <p class="err" id="d-err"></p><p class="preview" id="d-msg"></p>
   ${actions(isNew?'Crea atleta':'Salva',isNew?'':'<button class="ghost danger" data-dlg="extra">Elimina</button>')}`,root=>{
+    const apv=q(root,'#d-apv'),apd=q(root,'#d-aphdel');
+    q(root,'#d-aph').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{a.photo=await resizePhoto(f);apv.innerHTML=avatar(a.photo,fullName(a)||'?',64);apd.hidden=false;}catch(x){q(root,'#d-err').textContent='Foto non leggibile: prova con un\'altra immagine.';}};
+    apd.onclick=()=>{delete a.photo;apv.innerHTML=avatar(null,fullName(a)||'?',64);apd.hidden=true;};
     const ml=q(root,'#d-mass');
     const bindRm=()=>ml.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [d,k]=b.dataset.rm.split('|');const i=a.mass.findIndex(m=>String(m.date)===d&&String(m.kg)===k);if(i>=0)a.mass.splice(i,1);ml.innerHTML=massRows();bindRm();});
     bindRm();
