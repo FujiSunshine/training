@@ -1915,7 +1915,7 @@ async function checkInbox(){
     if(!pass){toast(`Claude ha preparato ${todo.length===1?'1 modifica':todo.length+' modifiche'} per l'app.`,true);return;}
     const done=[];
     for(const it of todo){let p;try{p=await inboxDecrypt(pass,it);}catch(e){toast('Codice casella non corretto: inseriscilo di nuovo.',true);return;}
-      for(const o of p.ops||[]){const ref=FS.doc(o.path);if(o.op==='delete')await ref.delete();else if(o.op==='merge')await ref.set(o.data,{merge:true});else await ref.set(o.data);}
+      for(const o of p.ops||[]){const ref=FS.doc(o.path);if(o.op==='delete')await ref.delete();else if(o.op==='update'){try{await ref.update(o.data);}catch(e){if(e&&e.code!=='not-found')throw e;}}else if(o.op==='merge')await ref.set(o.data,{merge:true});else await ref.set(o.data);}
       await FS.doc('settings/inbox').set({applied:{[it.id]:Date.now()}},{merge:true});done.push(p.label||it.id);}
     if(done.length)toast(`Applicate le modifiche di Claude: ${done.join(' · ')}`);
   }catch(e){}finally{inboxBusy=false;}
@@ -2159,7 +2159,7 @@ function exCard(s,id,log,letter,ro){
   return h+'</article>';
 }
 
-const AREAS=['Lower body','Upper body','Core','Pliometria','Potenza','Carry e slitta','Mobilità e attivazione'];
+const AREAS=['Lower body','Upper body','Core','Pliometria','Potenza','Isometria','Carry e slitta','Mobilità e attivazione'];
 const PATTERNS=['Squat','Hinge','Single leg','Push orizzontale','Push verticale','Pull orizzontale','Pull verticale','Carry','Anti-estensione','Anti-rotazione','Flessione e rotazione','Isolamento','Salto','Lancio','Olimpico'];
 const QUALS=['Forza massimale','Forza','Balistico','Pliometria','Isometria','Eccentrico','Capacità glicolitica','Mobilità'];
 const PLANES=['Sagittale','Frontale','Trasversale'];
