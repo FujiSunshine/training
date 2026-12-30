@@ -2678,7 +2678,7 @@ document.addEventListener('change',e=>{
 /* ---------- start ---------- */
 /* ---------- Firebase ---------- */
 const FB_CONFIG={"apiKey": "AIzaSyDOnkOPTE-JUMKF3gGwrK1X98a-MZl_7Bk", "authDomain": "fuji-club.firebaseapp.com", "projectId": "fuji-club", "storageBucket": "fuji-club.firebasestorage.app", "messagingSenderId": "348836066491", "appId": "1:348836066491:web:84df536c08970fe53c259e"};
-const OWNER_UID="";
+const OWNER_UID="0uD4YOkrk0MP1HFerMJoINuWZ912";
 const ERRMAP={'permission-denied':'invalid_argument','invalid-argument':'invalid_argument','resource-exhausted':'quota_exceeded','unavailable':'unavailable','deadline-exceeded':'unavailable','unauthenticated':'revoked'};
 function mapErr(e){const c=e&&e.code;if(c&&ERRMAP[c]){const x=new Error(e.message||c);x.code=ERRMAP[c];x.fb=c;return x;}return e;}
 function wrapDoc(r){return {id:r.id,get:()=>r.get().catch(e=>{throw mapErr(e)}),set:d=>r.set(d).catch(e=>{throw mapErr(e)}),update:d=>r.update(d).catch(e=>{throw mapErr(e)}),delete:()=>r.delete().catch(e=>{throw mapErr(e)}),onSnapshot:(cb,err)=>r.onSnapshot(cb,e=>{if(err)err(mapErr(e));})};}
