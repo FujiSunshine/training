@@ -461,6 +461,40 @@ button.thumb{cursor:pointer}
 #tests .mrow .sp{grid-area:sp}
 #tests .mrow .val{grid-area:val;text-align:right}
 #tests .mrow .dl{grid-area:dl;text-align:right}}
+/* ---- tema FujiSunshine: nero + rosa fluo ---- */
+html:root{--bg:#07070C!important;--paper:#111019!important;--ink:#F5F3FA!important;--muted:#A19DB2!important;--line:#2A2737!important;--grid:#1B1925!important;
+  --rx:#FF3DB8!important;--rx-soft:rgba(255,61,184,.13)!important;--done:#FF3DB8!important;--rest:#FF7A59!important;--scrim:rgba(0,0,0,.72)!important;
+  --neon:0 0 18px rgba(255,61,184,.45);--on-pink:#0B0A10;color-scheme:dark!important}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(255,61,184,.10),transparent 60%),var(--bg);background-attachment:fixed}
+.top{background:rgba(7,7,12,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{color:var(--rx);text-shadow:var(--neon);letter-spacing:.6px}
+.seg{background:var(--paper);border-radius:999px;border-color:var(--line)}
+.seg button{border-radius:999px}
+.seg button[aria-pressed="true"]{background:var(--rx);color:var(--on-pink);box-shadow:var(--neon)}
+.primary{background:var(--rx);color:var(--on-pink);border-radius:999px;box-shadow:0 0 14px rgba(255,61,184,.35);font-weight:700}
+.primary:active{transform:scale(.98)}
+.ghost{border-radius:999px;background:transparent;border-color:#3A3648}
+.chip,.pill{border-radius:999px;border-color:#3A3648}
+.chip[aria-pressed="true"],#tests .chip[aria-pressed="true"],.chip-primer[aria-pressed="true"],.wbtns button[aria-pressed="true"]{background:var(--rx);border-color:var(--rx);color:var(--on-pink);box-shadow:0 0 12px rgba(255,61,184,.35)}
+.pill[aria-pressed="true"]{border-color:var(--rx);color:var(--rx);background:var(--rx-soft)}
+.athcard,.ex,.actcard,.gridwrap{border-radius:18px;border-color:var(--line);background-color:#100F17;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+.athcard,.ex,.actcard{background-image:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.athcard h3,h1,h2{letter-spacing:.3px}
+.wk{border-radius:12px;background:#100F17}
+.wk[aria-selected="true"]{border-color:var(--rx);color:var(--ink);box-shadow:inset 0 -3px 0 var(--rx),0 0 12px rgba(255,61,184,.22)}
+.chk{border-radius:12px;border-color:#3A3648}
+.chk[aria-pressed="true"]{color:var(--on-pink);box-shadow:0 0 10px rgba(255,61,184,.5)}
+.todo-btn{border-radius:16px;background:#100F17}
+.banner{border-color:rgba(255,61,184,.55);border-radius:16px}
+.av{background:#24212F;color:var(--rx)}
+dialog{background:#121019;border-color:var(--line);border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,61,184,.08)}
+select,input,textarea{background:#0C0B12;border-color:#34303F;border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--rx);box-shadow:0 0 0 3px rgba(255,61,184,.18);outline:none}
+.timer{background:#000;color:var(--ink);border-top:1px solid var(--rx);box-shadow:0 -10px 30px rgba(255,61,184,.22)}
+@keyframes tfl{0%,100%{background:#000}50%{background:var(--rx)}}
+#tests{--good:#4DB07A;--bad:#FF6B6B;--warn:#E0B458;--dx:#6FA8D6;--sx:#E0B458}
+::selection{background:rgba(255,61,184,.35)}
+
 </style>
 </head>
 <body>
