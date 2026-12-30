@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Baseline">
+<meta name="apple-mobile-web-app-title" content="FujiSunshine">
 <meta name="theme-color" content="#111821">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -12,7 +12,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Baseline – Schede</title>
+<title>FujiSunshine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -466,7 +466,7 @@ button.thumb{cursor:pointer}
 <body>
 <header class="top">
   <div class="top-in">
-    <span class="brand">Baseline</span>
+    <span class="brand">FujiSunshine</span>
     <div id="topCtl" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div>
   </div>
 </header>
@@ -2694,7 +2694,7 @@ const authMsg=e=>AUTHERR[e&&e.code]||'Accesso non riuscito: riprova.';
 function renderLogin(){
   const su=ui.signup;
   main.innerHTML=`<div class="wrap narrow"><h1>${su?'Crea il tuo account':'Accedi'}</h1>
-  <p>${su?'Usa la tua email e scegli una password: ti servirà ogni volta che apri l\'app su un nuovo telefono.':'Entra con l\'email e la password del tuo account Baseline.'}</p>
+  <p>${su?'Usa la tua email e scegli una password: ti servirà ogni volta che apri l\'app su un nuovo telefono.':'Entra con l\'email e la password del tuo account FujiSunshine.'}</p>
   <form id="loginForm" onsubmit="return false">
   <label class="fld"><span>Email</span><input id="lgEmail" type="email" autocomplete="email" autocapitalize="off" inputmode="email" value="${esc(ui.lgEmail||'')}"></label>
   <label class="fld"><span>Password</span><input id="lgPass" type="password" autocomplete="${su?'new-password':'current-password'}"></label>
