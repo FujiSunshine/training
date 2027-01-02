@@ -32,13 +32,13 @@ window.firebase={initializeApp(){},firestore:()=>fs,auth:()=>auth};
 
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FujiSunshine">
+<meta name="apple-mobile-web-app-title" content="Sunshine">
 <meta name="theme-color" content="#111821">
 <link rel="apple-touch-icon" href="../icon-180.png?v=fuji">
 <link rel="icon" type="image/png" href="../icon-192.png?v=fuji">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FujiSunshine</title>
+<title>Sunshine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -487,7 +487,7 @@ button.thumb{cursor:pointer}
 #tests .mrow .sp{grid-area:sp}
 #tests .mrow .val{grid-area:val;text-align:right}
 #tests .mrow .dl{grid-area:dl;text-align:right}}
-/* ---- tema FujiSunshine: nero + rosa fluo ---- */
+/* ---- tema Sunshine: nero + rosa fluo ---- */
 html:root{--bg:#07070C!important;--paper:#111019!important;--ink:#F5F3FA!important;--muted:#A19DB2!important;--line:#2A2737!important;--grid:#1B1925!important;
   --rx:#FF3DB8!important;--rx-soft:rgba(255,61,184,.13)!important;--done:#FF3DB8!important;--rest:#FF7A59!important;--scrim:rgba(0,0,0,.72)!important;
   --neon:0 0 18px rgba(255,61,184,.45);--on-pink:#0B0A10;color-scheme:dark!important}
@@ -627,7 +627,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--rx);box-shadow:0 0 0 
 <body><div style="position:relative;z-index:99;background:#22D3FF;color:#000;font:600 13px system-ui;text-align:center;padding:4px">ANTEPRIMA con dati finti: niente viene salvato</div>
 <header class="top">
   <div class="top-in">
-    <span class="brand">FujiSunshine</span>
+    <span class="brand">Sunshine</span>
     <div id="topCtl" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div>
   </div>
 </header>
@@ -2956,7 +2956,7 @@ const authMsg=e=>AUTHERR[e&&e.code]||'Accesso non riuscito: riprova.';
 function renderLogin(){
   const su=ui.signup;
   main.innerHTML=`<div class="wrap narrow"><h1>${su?'Crea il tuo account':'Accedi'}</h1>
-  <p>${su?'Usa la tua email e scegli una password: ti servirà ogni volta che apri l\'app su un nuovo telefono.':'Entra con l\'email e la password del tuo account FujiSunshine.'}</p>
+  <p>${su?'Usa la tua email e scegli una password: ti servirà ogni volta che apri l\'app su un nuovo telefono.':'Entra con l\'email e la password del tuo account Sunshine.'}</p>
   <form id="loginForm" onsubmit="return false">
   <label class="fld"><span>Email</span><input id="lgEmail" type="email" autocomplete="email" autocapitalize="off" inputmode="email" value="${esc(ui.lgEmail||'')}"></label>
   <label class="fld"><span>Password</span><input id="lgPass" type="password" autocomplete="${su?'new-password':'current-password'}"></label>
